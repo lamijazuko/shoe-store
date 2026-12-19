@@ -1,7 +1,7 @@
 <div class="page-header">
     <div>
         <h1 class="page-title">My profile</h1>
-        <p class="page-subtitle">Your personal information and preferences.</p>
+        <p class="page-subtitle">Your personal information.</p>
     </div>
 </div>
 
@@ -9,45 +9,52 @@
     <div class="col-lg-4">
         <div class="card text-center">
             <div class="card-body">
-                <div class="avatar avatar-lg mx-auto mb-3">AK</div>
-                <h5 class="fw-bold mb-0">Anna Kovač</h5>
-                <p class="text-muted small mb-2">admin@shoestore.dev</p>
-                <span class="badge text-bg-primary">admin</span>
+                <div class="avatar avatar-lg mx-auto mb-3" id="profile-avatar">?</div>
+                <h5 class="fw-bold mb-0" id="profile-name">-</h5>
+                <p class="text-muted small mb-2" id="profile-email-text">-</p>
+                <span class="badge text-bg-primary" id="profile-role">-</span>
             </div>
         </div>
     </div>
-
     <div class="col-lg-8">
-        <div class="card">
+        <div class="card mb-3">
             <div class="card-header">Account details</div>
             <div class="card-body">
-                <form>
-                    <div class="row g-3">
-                        <div class="col-sm-6">
-                            <label for="name" class="form-label">Full name</label>
-                            <input type="text" class="form-control" id="name" value="Anna Kovač">
-                        </div>
-                        <div class="col-sm-6">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email" value="admin@shoestore.dev">
-                        </div>
-                        <div class="col-sm-6">
-                            <label for="phone" class="form-label">Phone</label>
-                            <input type="tel" class="form-control" id="phone" value="+387 61 111 222">
-                        </div>
-                        <div class="col-sm-6">
-                            <label for="city" class="form-label">City</label>
-                            <input type="text" class="form-control" id="city" value="Sarajevo">
-                        </div>
-                        <div class="col-12">
-                            <label for="address" class="form-label">Address</label>
-                            <input type="text" class="form-control" id="address" value="Zmaja od Bosne 10">
-                        </div>
-                        <div class="col-12">
-                            <button type="submit" class="btn btn-primary"><i class="bi bi-check2"></i> Save changes</button>
-                        </div>
+                <form id="profile-form" class="row g-3">
+                    <div class="col-sm-6"><label for="profile-first-name" class="form-label">First name</label><input type="text" class="form-control" id="profile-first-name" required></div>
+                    <div class="col-sm-6"><label for="profile-last-name" class="form-label">Last name</label><input type="text" class="form-control" id="profile-last-name" required></div>
+                    <div class="col-sm-6"><label for="profile-email" class="form-label">Email</label><input type="email" class="form-control" id="profile-email" required></div>
+                    <div class="col-sm-6"><label for="profile-phone" class="form-label">Phone</label><input type="text" class="form-control" id="profile-phone"></div>
+                    <div class="col-sm-6"><label for="profile-password" class="form-label">New password (optional)</label><input type="password" class="form-control" id="profile-password"></div>
+                    <div class="col-12"><button type="submit" class="btn btn-primary">Save changes</button></div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card admin-only" id="admin-panel">
+            <div class="card-header">User management (admin)</div>
+            <div class="card-body">
+                <form id="user-form" class="row g-2 mb-3">
+                    <input type="hidden" id="user-id">
+                    <div class="col-md-3"><input id="user-first-name" class="form-control" placeholder="First name" required></div>
+                    <div class="col-md-3"><input id="user-last-name" class="form-control" placeholder="Last name" required></div>
+                    <div class="col-md-3"><input id="user-email" type="email" class="form-control" placeholder="Email" required></div>
+                    <div class="col-md-3"><input id="user-phone" class="form-control" placeholder="Phone"></div>
+                    <div class="col-md-3">
+                        <select id="user-role" class="form-select"><option value="customer">customer</option><option value="admin">admin</option></select>
+                    </div>
+                    <div class="col-md-4"><input id="user-password" type="password" class="form-control" placeholder="Password (required for new)"></div>
+                    <div class="col-md-5 d-flex gap-2">
+                        <button class="btn btn-primary" type="submit">Save user</button>
+                        <button class="btn btn-outline-secondary" type="button" id="user-reset">Clear</button>
                     </div>
                 </form>
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0">
+                        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead>
+                        <tbody id="users-body"></tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>

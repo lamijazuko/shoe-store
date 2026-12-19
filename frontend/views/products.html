@@ -5,124 +5,58 @@
     </div>
 </div>
 
-<div class="row g-3">
-    <div class="col-6 col-md-4 col-xl-3">
-        <div class="card product-card h-100">
-            <div class="product-banner cat-running"><i class="bi bi-lightning-charge-fill"></i></div>
-            <div class="card-body d-flex flex-column">
-                <span class="product-brand">StrideX</span>
-                <h6 class="product-name">Velocity Runner 2</h6>
-                <div class="product-meta mb-2">Running</div>
-                <div class="d-flex justify-content-between align-items-center mt-auto">
-                    <span class="price">$89.99</span>
-                    <a href="#product-details" class="btn btn-sm btn-primary"><i class="bi bi-eye"></i> View</a>
+<div class="admin-only">
+    <div class="row g-3 mb-3">
+        <div class="col-lg-5">
+            <div class="card h-100">
+                <div class="card-header">Category management</div>
+                <div class="card-body">
+                    <form id="category-form" class="row g-2 mb-3">
+                        <input type="hidden" id="category-id">
+                        <div class="col-8"><input id="category-name" class="form-control" placeholder="Category name" required></div>
+                        <div class="col-4 d-flex gap-1">
+                            <button class="btn btn-primary w-100" type="submit">Save</button>
+                            <button class="btn btn-outline-secondary" type="button" id="category-reset">Clear</button>
+                        </div>
+                    </form>
+                    <div class="table-responsive">
+                        <table class="table table-sm mb-0"><thead><tr><th>ID</th><th>Name</th><th></th></tr></thead><tbody id="categories-body"></tbody></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="card h-100">
+                <div class="card-header">Product management</div>
+                <div class="card-body">
+                    <form id="product-form" class="row g-2">
+                        <input type="hidden" id="product-id">
+                        <div class="col-md-6"><select id="product-category-id" class="form-select" required></select></div>
+                        <div class="col-md-6"><input id="product-brand" class="form-control" placeholder="Brand" required></div>
+                        <div class="col-md-8"><input id="product-name" class="form-control" placeholder="Product name" required></div>
+                        <div class="col-md-2"><input id="product-price" type="number" step="0.01" min="0" class="form-control" placeholder="Price" required></div>
+                        <div class="col-md-2"><input id="product-stock" type="number" min="0" class="form-control" placeholder="Stock" required></div>
+                        <div class="col-12"><input id="product-description" class="form-control" placeholder="Description"></div>
+                        <div class="col-12 d-flex gap-2">
+                            <button class="btn btn-primary" type="submit">Save product</button>
+                            <button class="btn btn-outline-secondary" type="button" id="product-reset">Clear</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
     </div>
+    <div class="card mb-3">
+        <div class="card-header">Products (admin view)</div>
+        <div class="table-responsive">
+            <table class="table mb-0">
+                <thead><tr><th>ID</th><th>Name</th><th>Brand</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+                <tbody id="products-admin-body"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
 
-    <div class="col-6 col-md-4 col-xl-3">
-        <div class="card product-card h-100">
-            <div class="product-banner cat-sneakers"><i class="bi bi-star-fill"></i></div>
-            <div class="card-body d-flex flex-column">
-                <span class="product-brand">UrbanFeet</span>
-                <h6 class="product-name">Cloud Street Low</h6>
-                <div class="product-meta mb-2">Sneakers</div>
-                <div class="d-flex justify-content-between align-items-center mt-auto">
-                    <span class="price">$74.50</span>
-                    <a href="#product-details" class="btn btn-sm btn-primary"><i class="bi bi-eye"></i> View</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-md-4 col-xl-3">
-        <div class="card product-card h-100">
-            <div class="product-banner cat-formal"><i class="bi bi-briefcase-fill"></i></div>
-            <div class="card-body d-flex flex-column">
-                <span class="product-brand">Bellini</span>
-                <h6 class="product-name">Oxford Classic</h6>
-                <div class="product-meta mb-2">Formal</div>
-                <div class="d-flex justify-content-between align-items-center mt-auto">
-                    <span class="price">$129.00</span>
-                    <a href="#product-details" class="btn btn-sm btn-primary"><i class="bi bi-eye"></i> View</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-md-4 col-xl-3">
-        <div class="card product-card h-100">
-            <div class="product-banner cat-boots"><i class="bi bi-snow"></i></div>
-            <div class="card-body d-flex flex-column">
-                <span class="product-brand">NorthPeak</span>
-                <h6 class="product-name">Trail Blazer GTX</h6>
-                <div class="product-meta mb-2">Boots</div>
-                <div class="d-flex justify-content-between align-items-center mt-auto">
-                    <span class="price">$159.99</span>
-                    <a href="#product-details" class="btn btn-sm btn-primary"><i class="bi bi-eye"></i> View</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-md-4 col-xl-3">
-        <div class="card product-card h-100">
-            <div class="product-banner cat-sandals"><i class="bi bi-sun-fill"></i></div>
-            <div class="card-body d-flex flex-column">
-                <span class="product-brand">Costa</span>
-                <h6 class="product-name">Breeze Slide</h6>
-                <div class="product-meta mb-2">Sandals</div>
-                <div class="d-flex justify-content-between align-items-center mt-auto">
-                    <span class="price">$34.90</span>
-                    <a href="#product-details" class="btn btn-sm btn-primary"><i class="bi bi-eye"></i> View</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-md-4 col-xl-3">
-        <div class="card product-card h-100">
-            <div class="product-banner cat-running"><i class="bi bi-lightning-charge-fill"></i></div>
-            <div class="card-body d-flex flex-column">
-                <span class="product-brand">StrideX</span>
-                <h6 class="product-name">Marathon Pro</h6>
-                <div class="product-meta mb-2">Running</div>
-                <div class="d-flex justify-content-between align-items-center mt-auto">
-                    <span class="price">$139.00</span>
-                    <a href="#product-details" class="btn btn-sm btn-primary"><i class="bi bi-eye"></i> View</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-md-4 col-xl-3">
-        <div class="card product-card h-100">
-            <div class="product-banner cat-sneakers"><i class="bi bi-star-fill"></i></div>
-            <div class="card-body d-flex flex-column">
-                <span class="product-brand">UrbanFeet</span>
-                <h6 class="product-name">Retro Court 88</h6>
-                <div class="product-meta mb-2">Sneakers</div>
-                <div class="d-flex justify-content-between align-items-center mt-auto">
-                    <span class="price">$99.00</span>
-                    <a href="#product-details" class="btn btn-sm btn-primary"><i class="bi bi-eye"></i> View</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-6 col-md-4 col-xl-3">
-        <div class="card product-card h-100">
-            <div class="product-banner cat-boots"><i class="bi bi-snow"></i></div>
-            <div class="card-body d-flex flex-column">
-                <span class="product-brand">Bellini</span>
-                <h6 class="product-name">Chelsea Suede</h6>
-                <div class="product-meta mb-2">Boots</div>
-                <div class="d-flex justify-content-between align-items-center mt-auto">
-                    <span class="price">$118.50</span>
-                    <a href="#product-details" class="btn btn-sm btn-primary"><i class="bi bi-eye"></i> View</a>
-                </div>
-            </div>
-        </div>
-    </div>
+<div class="row g-3" id="products-list">
+    <div class="col-12 text-muted">Loading products...</div>
 </div>

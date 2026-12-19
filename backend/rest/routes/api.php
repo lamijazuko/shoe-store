@@ -1,6 +1,8 @@
 <?php
 
 require_once __DIR__ . '/exchange-rates.php';
+require_once __DIR__ . '/crud.php';
+require_once __DIR__ . '/auth.php';
 
 Flight::route('GET /api/v1/health', function () {
     api_run(function () {
@@ -9,8 +11,4 @@ Flight::route('GET /api/v1/health', function () {
             'status' => 'ok',
         ];
     });
-});
-
-Flight::group('/api/v1', function () {
-    require_once __DIR__ . '/crud.php';
 });
