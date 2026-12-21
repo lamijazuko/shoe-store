@@ -7,41 +7,66 @@ class OrderItemService extends BaseService
         $this->dao = new OrderItemDao();
     }
 
-    public function get_all()
+    public function get_all($user = null)
     {
+        if ($user && $user['role'] !== 'admin') {
+            return $this->dao->get_by_user_id((int) $user['id']);
+        }
         return $this->dao->get_all();
     }
 
-    public function get_by_id($id)
+    public function get_by_id($id, $user = null)
     {
-        return $this->dao->get_by_id($id);
-    }
-
-    public function create($data)
-    {
-        return $this->dao->add($this->build_entity($data));
-    }
-
-    public function update($id, $data)
-    {
-        if ($this->dao->get_by_id($id) === null) {
+        $item = $this->dao->get_by_id($id);
+        if ($item === null) {
             return null;
         }
+        $this->assert_access($item['order_id'], $user);
+        return $item;
+    }
 
-        $this->dao->update($this->build_entity($data), $id);
+    public function create($data, $user = null)
+    {
+        $entity = $this->build_entity($data, $user);
+        $this->assert_access($entity['order_id'], $user);
+        return $this->dao->add($entity);
+    }
+
+    public function update($id, $data, $user = null)
+    {
+        $existing = $this->dao->get_by_id($id);
+        if ($existing === null) {
+            return null;
+        }
+        $this->assert_access($existing['order_id'], $user);
+        $entity = $this->build_entity($data, $user, $existing);
+        $this->assert_access($entity['order_id'], $user);
+        $this->dao->update($entity, $id);
         return $this->dao->get_by_id($id);
     }
 
-    public function delete($id)
+    public function delete($id, $user = null)
     {
-        if ($this->dao->get_by_id($id) === null) {
+        $existing = $this->dao->get_by_id($id);
+        if ($existing === null) {
             return false;
         }
-
+        $this->assert_access($existing['order_id'], $user);
         return $this->dao->delete($id) > 0;
     }
 
-    private function build_entity($data)
+    private function assert_access($order_id, $user)
+    {
+        if (!$user || $user['role'] === 'admin') {
+            return;
+        }
+        $order = (new OrderDao())->get_by_id($order_id);
+        if ($order === null || (int) $order['user_id'] !== (int) $user['id']) {
+            throw new RuntimeException('Forbidden.', 403);
+        }
+    }
+
+    private function build_entity($data, $user = null, $existing = null)
     {
         $this->reject_unknown_fields($data, ['order_id', 'product_id', 'size', 'quantity', 'unit_price']);
         $this->require_fields($data, ['order_id', 'product_id', 'size', 'quantity', 'unit_price']);

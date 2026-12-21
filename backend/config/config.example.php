@@ -27,6 +27,21 @@ class Config
         return '';
     }
 
+    public static function JWT_SECRET()
+    {
+        return 'CHANGE_ME_TO_A_LONG_RANDOM_SECRET';
+    }
+
+    public static function JWT_EXPIRES_MINUTES()
+    {
+        return 120;
+    }
+
+    public static function LOG_DIR()
+    {
+        return __DIR__ . '/../logs';
+    }
+
     public static function exchange_rate_api_key()
     {
         return 'YOUR_EXCHANGE_RATE_API_KEY';

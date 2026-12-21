@@ -14,4 +14,12 @@ class OrderItemDao extends BaseDao
             'unit_price',
         ]);
     }
+
+    public function get_by_user_id($user_id)
+    {
+        return $this->query(
+            "SELECT oi.* FROM order_items oi JOIN orders o ON o.id = oi.order_id WHERE o.user_id = :user_id ORDER BY oi.id",
+            ['user_id' => $user_id]
+        );
+    }
 }

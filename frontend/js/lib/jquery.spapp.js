@@ -29,7 +29,7 @@
 
     // manage hash change
     var routeChange = function () {
-      var id = location.hash.slice(1);
+      var id = location.hash.slice(1).split("?")[0];
       var route = routes[id];
       var elm = $("#" + id);
 
@@ -41,6 +41,9 @@
         console.log(id + " not defined");
         return;
       }
+
+      $("main#spapp > section").hide();
+      elm.show();
 
       if (elm.hasClass("spapp-created")) {
         route.onReady();

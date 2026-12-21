@@ -1,57 +1,48 @@
 <div class="page-header">
     <div>
         <h1 class="page-title">Orders</h1>
-        <p class="page-subtitle">All orders placed in the store.</p>
+        <p class="page-subtitle">Orders placed in the store.</p>
     </div>
 </div>
 
-<div class="card">
+<div class="card mb-3">
     <div class="table-responsive">
         <table class="table mb-0">
             <thead>
                 <tr>
                     <th>Order</th>
                     <th>Date</th>
-                    <th>Items</th>
-                    <th>Customer</th>
+                    <th>User</th>
                     <th>Total</th>
                     <th>Status</th>
+                    <th class="admin-only text-end">Actions</th>
                 </tr>
             </thead>
-            <tbody>
-                <tr>
-                    <td class="fw-semibold">#1024</td>
-                    <td>2026-10-12</td>
-                    <td>2</td>
-                    <td>Maja Petrović</td>
-                    <td>$164.49</td>
-                    <td><span class="badge text-bg-primary">Paid</span></td>
-                </tr>
-                <tr>
-                    <td class="fw-semibold">#1023</td>
-                    <td>2026-10-10</td>
-                    <td>1</td>
-                    <td>Tarik Begić</td>
-                    <td>$139.00</td>
-                    <td><span class="badge text-bg-info">Shipped</span></td>
-                </tr>
-                <tr>
-                    <td class="fw-semibold">#1022</td>
-                    <td>2026-10-05</td>
-                    <td>3</td>
-                    <td>Elena Jurić</td>
-                    <td>$245.50</td>
-                    <td><span class="badge text-bg-success">Delivered</span></td>
-                </tr>
-                <tr>
-                    <td class="fw-semibold">#1021</td>
-                    <td>2026-10-01</td>
-                    <td>1</td>
-                    <td>Nikola Savić</td>
-                    <td>$74.50</td>
-                    <td><span class="badge text-bg-danger">Cancelled</span></td>
-                </tr>
-            </tbody>
+            <tbody id="orders-body"><tr><td colspan="6" class="text-muted">Loading...</td></tr></tbody>
         </table>
+    </div>
+</div>
+
+<div class="card admin-only">
+    <div class="card-header">Order items (admin)</div>
+    <div class="card-body">
+        <form id="order-item-form" class="row g-2 mb-3">
+            <input type="hidden" id="order-item-id">
+            <div class="col-md-2"><input id="order-item-order-id" type="number" min="1" class="form-control" placeholder="Order ID" required></div>
+            <div class="col-md-3"><input id="order-item-product-id" type="number" min="1" class="form-control" placeholder="Product ID" required></div>
+            <div class="col-md-2"><input id="order-item-size" class="form-control" placeholder="Size" required></div>
+            <div class="col-md-2"><input id="order-item-quantity" type="number" min="1" class="form-control" placeholder="Qty" required></div>
+            <div class="col-md-3"><input id="order-item-unit-price" type="number" min="0" step="0.01" class="form-control" placeholder="Unit price" required></div>
+            <div class="col-12 d-flex gap-2">
+                <button class="btn btn-primary" type="submit">Save item</button>
+                <button class="btn btn-outline-secondary" type="button" id="order-item-reset">Clear</button>
+            </div>
+        </form>
+        <div class="table-responsive">
+            <table class="table table-sm mb-0">
+                <thead><tr><th>ID</th><th>Order</th><th>Product</th><th>Size</th><th>Qty</th><th>Unit price</th><th></th></tr></thead>
+                <tbody id="order-items-body"><tr><td colspan="7" class="text-muted">Loading...</td></tr></tbody>
+            </table>
+        </div>
     </div>
 </div>
